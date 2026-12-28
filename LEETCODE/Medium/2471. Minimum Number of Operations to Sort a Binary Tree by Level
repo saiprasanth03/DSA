@@ -47,6 +47,52 @@ All the values of the tree are unique.
  *     }
  * }
  */
+
+ 1st method
+ 
+ class Solution {
+    public int minimumOperations(TreeNode root) {
+        int ans = 0;
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            int[] original = new int[size];
+            int[] sorted = new int[size];
+            Map<Integer, Integer> pos = new HashMap<>(size * 2);
+
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                original[i] = node.val;
+                sorted[i] = node.val;
+                pos.put(node.val, i);
+
+                if (node.left != null) queue.add(node.left);
+                if (node.right != null) queue.add(node.right);
+            }
+
+            Arrays.sort(sorted);
+
+            for (int i = 0; i < size; i++) {
+                if (original[i] != sorted[i]) {
+                    ans++;
+                    int targetVal = sorted[i];
+                    int targetIdx = pos.get(targetVal);
+
+                    pos.put(original[i], targetIdx);
+                    original[targetIdx] = original[i];
+                }
+            }
+        }
+        return ans;
+    }
+}
+ 
+ 
+ 
+ //2nd method
+ 
  class Pair{
     TreeNode node;
     int index;
