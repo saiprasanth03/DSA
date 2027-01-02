@@ -1,0 +1,45 @@
+Given an array nums and an integer k. An array is called nice if and only if it contains k odd numbers. Find the number of nice subarrays in the given array nums.
+A subarray is continuous part of the array.
+
+Example 1:
+Input : nums = [1, 1, 2, 1, 1] , k = 3
+Output : 2
+Explanation : The subarrays with three odd numbers are
+[1, 1, 2, 1]
+[1, 2, 1, 1]
+
+Example 2:
+Input : nums = [4, 8, 2] , k = 1
+Output : 0
+Explanation : The array does not contain any odd number.
+
+Constraints:
+1 <= nums.length <= 5*10^4
+1 <= nums[i] <= 10^5
+1 <= k <= nums.length
+
+//code
+class Solution {
+    public int numberOfOddSubarrays(int[] nums, int k) {
+        //your code goes here
+        int ans = 0;
+        HashMap<Integer,Integer> map = new HashMap<>();
+        int[] pre = new int[nums.length];
+        for(int i = 0; i < nums.length; i++){
+            nums[i] = nums[i] % 2;
+        }
+        pre[0] = nums[0];
+        map.put(0,1);
+        map.put(pre[0],map.getOrDefault(pre[0],0)+1);
+        for(int i = 1; i < nums.length; i++){
+            pre[i] = pre[i-1] + nums[i];
+            map.put(pre[i],map.getOrDefault(pre[i],0)+1);
+        }
+        for(int i = 0; i < nums.length; i++){
+            if(map.containsKey(pre[i]-k)){
+                ans += map.get(pre[i]-k);
+            }
+        }
+        return ans;
+    }
+}
